@@ -1,0 +1,52 @@
+Started 2026-12-22T21:35:42.356107Z
+Local external checker: con-ron --jobs=2 --verified
+WARNING: Sandbox disabled, this run is not trustworthy.
+Resolving dependencies
+Building Challenge
+⚠ [18250/18252] Replayed Challenge
+warning: Challenge.lean:153:8: declaration uses `sorry`
+warning: Challenge.lean:174:8: declaration uses `sorry`
+warning: Challenge.lean:182:8: declaration uses `sorry`
+warning: Challenge.lean:188:8: declaration uses `sorry`
+warning: Challenge.lean:210:8: declaration uses `sorry`
+warning: Challenge.lean:220:8: declaration uses `sorry`
+warning: Challenge.lean:232:8: declaration uses `sorry`
+warning: Challenge.lean:242:8: declaration uses `sorry`
+warning: Challenge.lean:249:8: declaration uses `sorry`
+warning: Challenge.lean:266:8: declaration uses `sorry`
+warning: Challenge.lean:271:8: declaration uses `sorry`
+warning: Challenge.lean:276:8: declaration uses `sorry`
+warning: Challenge.lean:282:8: declaration uses `sorry`
+warning: Challenge.lean:288:8: declaration uses `sorry`
+Build completed successfully (18252 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Kitaev.model_faithfulness, Kitaev.nonvacuity, Kitaev.flux_conservation_iff, Kitaev.reference_band, Kitaev.dimer_reduction, Kitaev.signed_flux_cost, Kitaev.kitaev_finite, Kitaev.kitaev_stability, Kitaev.quantitative_stability, Kitaev.theorem_A_strong, Kitaev.theorem_E_strong, Kitaev.theorem_A, Kitaev.theorem_E, Kitaev.topological_path, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Solution
+Build completed successfully (18296 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Kitaev.model_faithfulness, Kitaev.nonvacuity, Kitaev.flux_conservation_iff, Kitaev.reference_band, Kitaev.dimer_reduction, Kitaev.signed_flux_cost, Kitaev.kitaev_finite, Kitaev.kitaev_stability, Kitaev.quantitative_stability, Kitaev.theorem_A_strong, Kitaev.theorem_E_strong, Kitaev.theorem_A, Kitaev.theorem_E, Kitaev.topological_path, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Solution
+Running con-ron kernel on solution
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 76193 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+      460.05 real       258.29 user        44.02 sys
+          4655104000  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             1951545  page reclaims
+             1556606  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+              327520  voluntary context switches
+             2348367  involuntary context switches
+            99839542  instructions retired
+            55453910  cycles elapsed
+             2359752  peak memory footprint
+compare.sh exit code: 0
+Finished 2026-12-22T21:43:22.428564Z

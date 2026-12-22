@@ -1,0 +1,122 @@
+Started 2026-12-22T21:26:51.393474Z
+Package: 46 files, 1112158 bytes. Lean: 26 files, maximum 1686 lines.
+Challenge: 299 lines, 16636 bytes. 14 statement slots, none in proof files.
+Solution: 23 modules, at most two independent modules at a time.
+Lean SHA256   d8adb8f6db8b7a699215a2b62758266102c3f03ae7ff166b199e77da6778fbda
+Inputs SHA256 1da65a649f4a077e9ea99cc3ba79a76ff85f288a54f64f8693e27368d107a436
+Up to 2 worker(s), one thread per Lean worker, PYTHONHASHSEED=0.
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+All 9 pinned dependency trees clean. Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842.
+Starting cached Mathlib preflight
+All targets up-to-date (18249 jobs).
+Completed cached Mathlib preflight in 21.37 s
+Build directory: .lake/verify-_1zudfis
+Starting Challenge
+⚠ [18250/18252] Built Challenge (9.4s)
+warning: Challenge.lean:153:8: declaration uses `sorry`
+warning: Challenge.lean:174:8: declaration uses `sorry`
+warning: Challenge.lean:182:8: declaration uses `sorry`
+warning: Challenge.lean:188:8: declaration uses `sorry`
+warning: Challenge.lean:210:8: declaration uses `sorry`
+warning: Challenge.lean:220:8: declaration uses `sorry`
+warning: Challenge.lean:232:8: declaration uses `sorry`
+warning: Challenge.lean:242:8: declaration uses `sorry`
+warning: Challenge.lean:249:8: declaration uses `sorry`
+warning: Challenge.lean:266:8: declaration uses `sorry`
+warning: Challenge.lean:271:8: declaration uses `sorry`
+warning: Challenge.lean:276:8: declaration uses `sorry`
+warning: Challenge.lean:282:8: declaration uses `sorry`
+warning: Challenge.lean:288:8: declaration uses `sorry`
+Build completed successfully (18252 jobs).
+Completed Challenge in 28.53 s
+Starting Solution
+✔ [18250/18296] Built Kitaev.Model (8.1s)
+✔ [18252/18296] Built Kitaev.Spin (14s)
+✔ [18254/18296] Built Kitaev.Reference (17s)
+✔ [18256/18296] Built Kitaev.PhysicalBand (7.3s)
+✔ [18258/18296] Built Kitaev.Supports (5.0s)
+✔ [18259/18296] Built Kitaev.PhaseAverage (9.8s)
+✔ [18262/18296] Built Kitaev.FluxCost (10s)
+✔ [18264/18296] Built Kitaev.SpinLift (9.7s)
+✔ [18266/18296] Built Kitaev.FreeSpectrum (12s)
+✔ [18267/18296] Built Kitaev.Iteration (9.3s)
+✔ [18270/18296] Built Kitaev.RotationBounds (8.3s)
+✔ [18272/18296] Built Kitaev.Interactions (9.8s)
+✔ [18274/18296] Built Kitaev.LocalControl (14s)
+✔ [18276/18296] Built Kitaev.LocalInverse (22s)
+✔ [18278/18296] Built Kitaev.Sector (9.1s)
+✔ [18279/18296] Built Kitaev.Elimination (7.8s)
+✔ [18282/18296] Built Kitaev.Bridge (6.1s)
+✔ [18284/18296] Built Kitaev.FluxBounds (10s)
+✔ [18286/18296] Built Kitaev.Registers (13s)
+✔ [18288/18296] Built Kitaev.Patches (13s)
+✔ [18290/18296] Built Kitaev.SpinBounds (37s)
+✔ [18292/18296] Built Kitaev.Stability (23s)
+✔ [18294/18296] Built Solution (16s)
+Build completed successfully (18296 jobs).
+Completed Solution in 317.08 s
+'Kitaev.model_faithfulness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kitaev.nonvacuity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kitaev.flux_conservation_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kitaev.reference_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kitaev.dimer_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kitaev.signed_flux_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kitaev.kitaev_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kitaev.kitaev_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kitaev.quantitative_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kitaev.theorem_A_strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kitaev.theorem_E_strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kitaev.theorem_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kitaev.theorem_E' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kitaev.topological_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Restated.model_faithfulness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Restated.nonvacuity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Restated.flux_conservation_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Restated.reference_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Restated.dimer_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Restated.signed_flux_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Restated.kitaev_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Restated.kitaev_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Restated.quantitative_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Restated.theorem_A_strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Restated.theorem_E_strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Restated.theorem_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Restated.theorem_E' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Restated.topological_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 14 public and 14 independently restated goals.
+Starting module, declaration and interface audit
+Checked module inventory for all 23 solution modules.
+Solution checked all 4351 kernel declarations, including 3446 theorems and 705 definitions.
+Challenge model checked all 52 kernel declarations, including 8 theorems and 44 definitions.
+14 independent statement placeholders, outside the solution.
+44 model declarations match, including their definition bodies.
+Verified types and dependencies for all 14 comparison targets.
+Local interface check only. No export or kernel replay.
+Completed module, declaration and interface audit in 138.92 s
+Package: 46 files, 1118126 bytes. Lean: 26 files, maximum 1686 lines.
+Challenge: 299 lines, 16636 bytes. 14 statement slots, none in proof files.
+Solution: 23 modules, at most two independent modules at a time.
+Lean SHA256   d8adb8f6db8b7a699215a2b62758266102c3f03ae7ff166b199e77da6778fbda
+Inputs SHA256 1da65a649f4a077e9ea99cc3ba79a76ff85f288a54f64f8693e27368d107a436
+All local Lean checks passed in 530.56 s.
+      530.95 real       202.98 user        94.20 sys
+          3922771968  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             8073527  page reclaims
+             1810057  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+              435510  voluntary context switches
+             3248096  involuntary context switches
+          2031682197  instructions retired
+           745252580  cycles elapsed
+            14844408  peak memory footprint
+verify.sh exit code: 0
+Finished 2026-12-22T21:35:42.355298Z

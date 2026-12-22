@@ -1,0 +1,8 @@
+PalomarSubmission 44e9b92236abf993fa0e97c7d01046bd661a8d61 PyYAML 6.0.2
+v0.4 original substantive-development {'arxiv': ['math-ph', 'cond-mat.str-el'], 'msc2020': ['82B10', '82B20']}
+14 targets and 3 axioms
+LICENSE cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+Lean v4.36.0 Registry con-ron v4.37.0-rc2
+9 pinned packages leanprover-community/mathlib4 fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+26 Lean modules. Challenge imports Mathlib
+Static checks passed.

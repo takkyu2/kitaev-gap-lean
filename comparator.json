@@ -1,0 +1,25 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Kitaev.model_faithfulness",
+    "Kitaev.nonvacuity",
+    "Kitaev.flux_conservation_iff",
+    "Kitaev.reference_band",
+    "Kitaev.dimer_reduction",
+    "Kitaev.signed_flux_cost",
+    "Kitaev.kitaev_finite",
+    "Kitaev.kitaev_stability",
+    "Kitaev.quantitative_stability",
+    "Kitaev.theorem_A_strong",
+    "Kitaev.theorem_E_strong",
+    "Kitaev.theorem_A",
+    "Kitaev.theorem_E",
+    "Kitaev.topological_path"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

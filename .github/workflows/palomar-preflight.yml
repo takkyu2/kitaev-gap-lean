@@ -1,0 +1,37 @@
+name: Palomar mechanical preflight
+
+# Predictive dry run of Palomar Registry's official mechanical verification
+# workflow on GitHub-hosted ubuntu-24.04 (palomar-standard-v1).
+# Note: the repository must be Public before running this workflow, because
+# PalomarSubmission clones the submitted repository over credential-free HTTPS.
+on:
+  workflow_dispatch:
+    inputs:
+      request_id:
+        description: Exactly 12 lowercase alphanumeric characters identifying this preflight run
+        required: false
+        default: preflight001
+        type: string
+      mode:
+        description: "full (complete mechanical verification) or preflight (metadata and source checks only)"
+        required: false
+        default: full
+        type: choice
+        options:
+          - full
+          - preflight
+
+permissions:
+  contents: read
+
+jobs:
+  palomar:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@44e9b92236abf993fa0e97c7d01046bd661a8d61
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: 44e9b92236abf993fa0e97c7d01046bd661a8d61
+      request_id: ${{ inputs.request_id }}
+      mode: ${{ inputs.mode }}
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'

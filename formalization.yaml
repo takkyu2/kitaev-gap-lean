@@ -1,0 +1,273 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "Stability of the Four-State Band and Spectral Gap in the Anisotropic Kitaev Honeycomb Model with Heisenberg Exchange and a Uniform Magnetic Field",
+    "description": "We prove a volume-independent spectral gap above the four lowest eigenstates of the microscopic spin-1/2 anisotropic Kitaev honeycomb model on even L by L periodic tori under simultaneous isotropic Heisenberg exchange J and an arbitrary uniform magnetic field h, both of which break individual hexagonal plaquette flux conservation. Working directly on the full 2^(2L^2)-dimensional spin Hilbert space in the Pauli convention (eigenvalues +/-1), assume Kz > 0 and set x = Kx/Kz, y = Ky/Kz with xy != 0, v = x^2 y^2 / 8, and q = (|J| + |hz|)/Kz + ((|hx| + |hy|)/Kz)^2. For every fixed 0 < rho < 1, there exist positive constants epsilon_rho and c_rho depending only on rho such that whenever |x| + |y| <= rho and q <= epsilon_rho v, setting tau = 7v/40 for |x| + |y| <= 2/3 and tau = v/625 otherwise gives the asymptotic lower limit liminf_{n -> infinity} (E_5(H_{2(n+1)}) - E_4(H_{2(n+1)})) >= m = (99/50) Kz min(1 - rho, tau) > 0, with no restriction on the sign of J or the direction of h. For every fixed 0 < g < m and all sufficiently large even L, the physical Hamiltonian has spectral gap at least g above its four lowest levels, exponentially small four-state splitting, exponential local indistinguishability for all local operators, and exponential decay of connected two-point spin correlations for every density matrix supported in the four-state band. Along an explicit continuous finite-range path from a commuting reference Hamiltonian with two pairs of logical Pauli string operators to the microscopic Hamiltonian, the four-state splitting is at most r_L = Kz exp(-c_rho L) and the gap above the four-state band is at least max(g, m - r_L) simultaneously for all path parameters s in [0, 1] beyond a single volume threshold. Concrete corollaries provide explicit finite-volume gap bounds of (173/500) Kz v and Kz v / 3 for |x| + |y| <= 2/3, and Kz min(1 - rho, v/320) and Kz min((1 - rho)/2, v/1200000) throughout every fixed subregion |x| + |y| <= rho < 1. The formalization also verifies model faithfulness, nonvacuity of simultaneous perturbations in every field direction, exact loss of plaquette conservation, the four-dimensional reference code, exact dimer-subspace compression with the transverse parity selection rule, a quantitative phase-averaged flux penalty per negative plaquette, and explicit unperturbed finite-volume estimates. All fourteen theorems are proved from first principles in Lean 4.36.0 and independently verified by both Lean's default kernel and con-ron.",
+    "authors": [
+      {
+        "name": "Kou Misaki",
+        "github": "takkyu2",
+        "orcid": "0009-0002-7439-7066"
+      }
+    ],
+    "responsible_maintainers": [
+      "Kou Misaki"
+    ],
+    "license": "Apache-2.0"
+  },
+  "repository": {
+    "role": "substantive-development"
+  },
+  "sources": [
+    {
+      "title": "Stability of the Four-State Band and Spectral Gap in the Anisotropic Kitaev Honeycomb Model with Heisenberg Exchange and a Uniform Magnetic Field",
+      "authors": [
+        {
+          "name": "Kou Misaki",
+          "github": "takkyu2",
+          "orcid": "0009-0002-7439-7066"
+        }
+      ],
+      "type": "original-proof",
+      "relationship": "other",
+      "note": "Self-contained finite-volume proof of spectral-gap stability, exponential four-state splitting, local indistinguishability, exponential correlation decay, and a continuous finite-range gapped path in the anisotropic spin-1/2 Kitaev honeycomb model under simultaneous Heisenberg exchange and uniform magnetic fields. The argument combines a two-phase logarithmic-determinant flux-cost bound, a polar rotation in the physical spin algebra, fourth-order mixed differences preserving the x^2 y^2 scale, finite auxiliary registers with tent-profile kinetic terms, a two-scale local unitary conjugation iteration, and a no-crossing spectral transfer back to the microscopic spin sector. The complete mathematical roadmap is documented in docs/Proof.md."
+    },
+    {
+      "title": "Anyons in an exactly solved model and beyond",
+      "authors": [
+        "Alexei Kitaev"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://arxiv.org/abs/cond-mat/0506438v3",
+      "location": "arXiv:cond-mat/0506438v3, Sections 1 and 5, equations (4)–(6) and (37)",
+      "note": "Background reference for the microscopic Kitaev honeycomb Hamiltonian, the conserved six-spin hexagonal plaquette operators, and the fourth-order effective Hamiltonian in the strongly anisotropic regime. No theorem or perturbative expansion from this paper is assumed as an axiom."
+    }
+  ],
+  "related_formalizations": [],
+  "classification": {
+    "arxiv": [
+      "math-ph",
+      "cond-mat.str-el"
+    ],
+    "msc2020": [
+      "82B10",
+      "82B20"
+    ]
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "agent",
+        "framework": "OpenAI Codex",
+        "tool_setup": "OpenAI Codex with Lean 4.36.0 and Mathlib v4.36.0. The agent designed and implemented the formal proofs, verification scripts, and documentation.",
+        "prompting_notes": "The author supplied the microscopic spin model, target finite-volume statements, analytical proof ingredients, and verification constraints (zero sorryAx in proofs, standard three axioms only, and two-kernel comparison via Lean and con-ron)."
+      }
+    ]
+  },
+  "status": {
+    "scope": "All fourteen target theorems in Solution.lean and their complete proof dependency closure are proved, with no proof module importing Challenge.lean. Each of the fourteen independent theorem declarations in Challenge.lean contains one intentional sorry placeholder; these fourteen placeholders are excluded from the proof sorry counts.",
+    "sorry_count": 0,
+    "sorry_in_definitions": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "main_results": [
+      {
+        "declaration": "Kitaev.model_faithfulness",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Kitaev.nonvacuity",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Kitaev.flux_conservation_iff",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Kitaev.reference_band",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Kitaev.dimer_reduction",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Kitaev.signed_flux_cost",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Kitaev.kitaev_finite",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Kitaev.kitaev_stability",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Kitaev.quantitative_stability",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Kitaev.theorem_A_strong",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Kitaev.theorem_E_strong",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Kitaev.theorem_A",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Kitaev.theorem_E",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "Kitaev.topological_path",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      }
+    ]
+  },
+  "fidelity": {
+    "divergences": "The formalization treats finite periodic honeycomb tori of even side length L with Kz > 0, using the periodic sup-norm distance between dimer cells. The perturbation threshold epsilon_rho and decay rate c_rho depend only on the fixed subregion parameter rho in (0, 1), whereas the volume onset threshold and local prefactors may depend on the fixed couplings and target gap g < m; uniformity under simultaneous limits xy -> 0 or rho -> 1 with L -> infinity is not claimed. The asymptotic lower limit of E_5 - E_4 along the even sequence L = 2(n + 1) is stated in EReal, so neither convergence of the gap nor an implicit upper bound is assumed. Explicit numerical values of the perturbation thresholds, optimality of constants, odd torus periods, the isotropic Kitaev point, infinite-plane ground-state uniqueness or GNS spectral classifications, and anyonic braiding statistics are outside the scope of this formalization."
+  },
+  "review": {
+    "status": "self-assessed",
+    "notes": "Verified locally on macOS via scripts/verify.sh (a single clean two-worker build with full declaration and axiom audits) and scripts/compare.sh (Lake Comparator with both the Lean default kernel and con-ron --jobs=2 --verified), with both kernels accepting all fourteen comparison targets. These checks constitute a local self-assessment and do not constitute independent peer review. See docs/Verification.md for the protocol and measured records."
+  },
+  "alignment": {
+    "targets": [
+      "Kitaev.model_faithfulness",
+      "Kitaev.nonvacuity",
+      "Kitaev.flux_conservation_iff",
+      "Kitaev.reference_band",
+      "Kitaev.dimer_reduction",
+      "Kitaev.signed_flux_cost",
+      "Kitaev.kitaev_finite",
+      "Kitaev.kitaev_stability",
+      "Kitaev.quantitative_stability",
+      "Kitaev.theorem_A_strong",
+      "Kitaev.theorem_E_strong",
+      "Kitaev.theorem_A",
+      "Kitaev.theorem_E",
+      "Kitaev.topological_path"
+    ]
+  }
+}

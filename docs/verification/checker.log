@@ -1,0 +1,8 @@
+UTC at line receipt | monotonic seconds from compare launch | output
+2026-12-22T21:40:35.942768Z | 293.585439 | Running con-ron kernel on solution
+2026-12-22T21:41:36.605775Z | 354.248042 | con-ron: accepted 76193 declarations (--verified)
+2026-12-22T21:41:37.055586Z | 354.697870 | con-ron kernel accepts the solution
+2026-12-22T21:41:37.055756Z | 354.698055 | Running Lean default kernel on solution
+2026-12-22T21:43:22.359689Z | 460.001366 | Lean default kernel accepts the solution
+2026-12-22T21:43:22.360185Z | 460.001910 | Your solution is okay!
+Elapsed between con-ron markers: 61.112431 s
