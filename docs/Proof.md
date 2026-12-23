@@ -144,7 +144,7 @@ D = \mathcal E(I, I; x, y) - \mathcal E(X, Y; x, y),
 
 using the unnormalized trace. By phase invariance and symmetry between $X$ and
 $Y$, we may assume $0 \le x \le y$. For $p = t^2 > 0$, let $D_p$ denote the
-analogous difference obtained by replacing $\operatorname{Tr}\lvert M \rvert$ with
+analogous difference obtained by replacing $\mathrm{Tr}(\lvert M \rvert)$ with
 $\log\det(p I + M^\dagger M)$.
 
 ### Integrating out the first phase with a strict loss
@@ -212,11 +212,11 @@ D_p \ge x^2 y^2 B_2
 
 Across the entire anisotropic region,
 [nonnegativity](../Kitaev/FluxCost.lean#L502) $D_p \ge 0$ holds for every
-$p > 0$. From $\int_0^\infty \log(1 + \lambda/t^2)\thinspace dt = \pi\sqrt\lambda$,
+$p > 0$. From $\int_0^\infty \log(1 + \lambda/t^2) \mathrm{d}t = \pi\sqrt\lambda$,
 we obtain the [frequency integral identity](../Kitaev/FluxCost.lean#L876)
-$\pi D = \int_0^\infty D_{t^2}\thinspace dt$. Evaluating the
+$\pi D = \int_0^\infty D_{t^2} \mathrm{d}t$. Evaluating the
 [rational integral](../Kitaev/FluxCost.lean#L662)
-$\int_0^\infty t^2 (t^2 + a^2)^{-4}\thinspace dt = \pi / (32 a^5)$ in the strongly
+$\int_0^\infty t^2 (t^2 + a^2)^{-4} \mathrm{d}t = \pi / (32 a^5)$ in the strongly
 anisotropic region and keeping the interval $1 < t \le 2$ in the general region
 yields
 
@@ -245,7 +245,7 @@ operator connecting cell $i$ to cell $j$, the map
 
 defines a $*$-algebra [representation](../Kitaev/SpinLift.lean#L687). For
 $M(g) = I + x X(g) + y Y(g)$, the operator
-$-\sum_{ij} \mathcal R_{ij}(M)\thinspace \zeta_j$ coincides with the unperturbed Kitaev
+$-\sum_{ij} \mathcal R_{ij}(M) \zeta_j$ coincides with the unperturbed Kitaev
 Hamiltonian on the full spin space. Take the polar decomposition $M = U G$ with
 $G = \sqrt{M^\dagger M}$, which satisfies $1 - \rho \le G \le 2$. Since
 $I - \beta U$ is a uniform contraction for $\beta = (1 - \rho)/2$, the
@@ -281,7 +281,7 @@ $n = \lfloor L/4 \rfloor$ into [`twist_error`](../Kitaev/FreeSpectrum.lean#L949)
 bounds the remaining operator norm for all $L \ge 6$ by
 
 ```math
-4 L^2 e^{-\alpha_0 L}, \qquad \alpha_0 = -\tfrac{1}{4}\log q_\rho > 0.
+4 L^2 e^{-\alpha_0 L}, \qquad \alpha_0 = -\frac{1}{4}\log q_\rho > 0.
 ```
 
 Combining a variational bound on the four-dimensional kernel with Weyl-type
@@ -514,8 +514,8 @@ weighted norm. Theorem [`Done.release`](../Kitaev/Elimination.lean#L761) splits
 the conjugated Hamiltonian into a scalar, a vacuum-annihilating term $V$, and
 a wrapping-scale norm remainder, where the weighted total defect counter
 $\mathrm{total} = \sum_b \bigl(M N_b + \frac{I - \widetilde W_b}{2}\bigr)$
-satisfies both $R \ge \gamma v \thinspace \mathrm{total}$ and
-$-V \le 2 Z_D \eta \thinspace \mathrm{total}$. Choosing $2 Z_D \eta \le \gamma/100$,
+satisfies both $R \ge \gamma v \cdot \mathrm{total}$ and
+$-V \le 2 Z_D \eta \cdot \mathrm{total}$. Choosing $2 Z_D \eta \le \gamma/100$,
 [`Anchor.retain`](../Kitaev/Bridge.lean#L41) proves that $R + v V$ retains a
 spectral gap of at least $99 g_0 / 100$ above the vacuum, and
 [`Background.solve`](../Kitaev/Bridge.lean#L121) bounds the operator-norm

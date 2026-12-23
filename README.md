@@ -42,7 +42,7 @@ For $L \ge 2$, the Hilbert-space dimension is $2^{2L^2} \ge 5$, so the ordered
 eigenvalues $E_1 \le E_2 \le \cdots \le E_{2^{2L^2}}$ (counted with algebraic
 multiplicity) always include $E_1, \ldots, E_5$. For any ordered orthonormal
 eigenbasis of $H_L$, let $P$ denote the orthogonal projector onto its first four
-vectors. Any positive semidefinite matrix $R$ with $\operatorname{Tr} R = 1$ and
+vectors. Any positive semidefinite matrix $R$ with $\mathrm{Tr}(R) = 1$ and
 $PR = R$ is an admissible density matrix in the four-state band, including both
 pure superpositions and mixed states.
 
@@ -142,7 +142,7 @@ there exists $z \in \mathbb C$ such that
 ```
 
 **Exponential decay of connected spin correlations.** For every density matrix
-$R$ in the four-state band ($R \ge 0$, $\operatorname{Tr} R = 1$, $PR = R$),
+$R$ in the four-state band ($R \ge 0$, $\mathrm{Tr}(R) = 1$, $PR = R$),
 every pair of sites $i, k$, and all spin components
 $\alpha, \beta \in \lbrace x, y, z \rbrace$,
 
@@ -186,7 +186,7 @@ theorem. The proof side starts from an independent copy of the same model in
 | Theorem | Specification | Proof | Verified content |
 | --- | --- | --- | --- |
 | `Kitaev.model_faithfulness` | [Challenge](Challenge.lean#L153) | [Solution](Solution.lean#L24) | For $L \ge 2$: site count $2L^2$, Hilbert-space dimension $2^{2L^2} \ge 5$, distinct non-self-loop bonds, Pauli algebra, Hermiticity of $H$, ordered spectrum with multiplicity, existence of ordered eigenbases, rank-4 band projector, existence of band states, expectation norm bound, on-site variance identity, and uniform connected-correlation bound $2$. |
-| `Kitaev.nonvacuity` | [Challenge](Challenge.lean#L174) | [Solution](Solution.lean#L55) | Every anisotropic subregion $0 < \rho < 1$ is nonempty; at every $K \in \operatorname{Region} \rho$, both rational gap bounds ($K_z v / 3$ and $K_z \min\lbrace (1-\rho)/2, v/1{,}200{,}000 \rbrace$) are strictly positive, and for any positive threshold and nonzero field direction $d$, simultaneous perturbations $J = t$ and $\mathbf h = t d$ satisfy both smallness conditions for all sufficiently small $t > 0$. |
+| `Kitaev.nonvacuity` | [Challenge](Challenge.lean#L174) | [Solution](Solution.lean#L55) | Every anisotropic subregion $0 < \rho < 1$ is nonempty; at every $K \in \mathrm{Region}(\rho)$, both rational gap bounds ($K_z v / 3$ and $K_z \min\lbrace (1-\rho)/2, v/1{,}200{,}000 \rbrace$) are strictly positive, and for any positive threshold and nonzero field direction $d$, simultaneous perturbations $J = t$ and $\mathbf h = t d$ satisfy both smallness conditions for all sufficiently small $t > 0$. |
 | `Kitaev.flux_conservation_iff` | [Challenge](Challenge.lean#L182) | [Solution](Solution.lean#L66) | For $L \ge 2$ and every face $r$, the six-spin hexagonal plaquette operator $W_r$ is a Hermitian involution that commutes with $H_L(K, J, \mathbf h)$ if and only if $J = 0$ and $\mathbf h = 0$. |
 | `Kitaev.reference_band` | [Challenge](Challenge.lean#L188) | [Solution](Solution.lean#L76) | For even $L \ge 2$ and $a \ge 2b > 0$, the commuting reference model $\mathrm{penalty}_L(a, b)$ has exact fourfold zero ground energy and fifth level $E_5 = 2b$, two commuting pairs of anticommuting logical Pauli string operators placeable on any chosen row and column, exact scalar local compressions for $2k + 3 \le L$, vanishing one-site spin compressions, exact factorization for $2k + 3 \le L$ and $k + m + 2 < d(i, j)$, and vanishing connected spin correlations for $d(i, j) > 2$. |
 | `Kitaev.dimer_reduction` | [Challenge](Challenge.lean#L210) | [Solution](Solution.lean#L121) | For $L \ge 2$, the aligned-dimer projector $\Pi$ has rank $2^{L^2}$, satisfies the exact compression $\Pi H \Pi = H_\tau \Pi$ (including the scalar shift), and admits a global dimer-parity involution $S$ that eliminates all projected transverse one-site spin components in every parity-preserving frame. |
