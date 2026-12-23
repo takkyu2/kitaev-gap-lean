@@ -22,7 +22,7 @@ quadratic in $(|h_x| + |h_y|)/K_z$.
 
 ## Background literature and module architecture
 
-The unperturbed spin-$1/2$ honeycomb model, its conserved hexagonal plaquette
+The unperturbed spin-1/2 honeycomb model, its conserved hexagonal plaquette
 operators, and its fourth-order strongly anisotropic effective Hamiltonian were
 introduced in A. Kitaev,
 [*Anyons in an exactly solved model and beyond*](https://arxiv.org/pdf/cond-mat/0506438v3)
@@ -75,11 +75,11 @@ if $J = 0$ and $\mathbf h = 0$, including at $L = 2$.
 Define the dimer and flux defect counters and the commuting reference
 Hamiltonian by
 
-$$
+```math
 Q = \sum_r \frac{1 - \zeta_r}{2}, \qquad
 F = \sum_r \frac{1 - W_r}{2}, \qquad
 H_{\mathrm{ref}} = a Q + b F.
-$$
+```
 
 When $L$ is even, the parity of $r_1 + r_2$ partitions the faces into two
 checkerboard sublattices. On the aligned-dimer subspace, $W_r$ acts as a
@@ -91,13 +91,13 @@ their products. This proves that the simultaneous code projector $P_0$ has
 [rank 4](../Kitaev/Reference.lean#L432). Because $\prod_r W_r = 1$ holds on the
 full spin Hilbert space, every eigenstate has an even number of flux defects, so
 
-$$
+```math
 a Q + b F \ge \min(a, 2b)\,(1 - P_0) \qquad (a, b > 0).
-$$
+```
 
 When $a \ge 2b$, applying $Z_{A_r}$ to a code state flips exactly two adjacent
 faces while preserving all dimers, showing that the
-[fifth energy level equals $2b$](../Kitaev/Reference.lean#L1150). Two pairs of
+[fifth energy level](../Kitaev/Reference.lean#L1150) equals $2b$. Two pairs of
 [logical Pauli string operators](../Kitaev/Reference.lean#L1517) can be
 constructed along any chosen row and column, anticommuting within each pair and
 commuting across pairs. Choosing the row and column outside a cell ball of
@@ -116,12 +116,12 @@ for all $r$), which has rank $2^{L^2}$. Under compression by $\Pi$, the $XX + YY
 terms on $z$-bonds cancel, while transverse-bond $XX, YY$ terms and transverse
 magnetic fields break dimers. Consequently,
 
-$$
+```math
 \Pi H \Pi = \sum_r \bigl[(j - 1)I
   + j Z_{A_r}(Z_{A_{r+e_1}} + Z_{A_{r+e_2}})
   - 2 b Z_{A_r}\bigr] \Pi,
 \qquad b = \frac{h_z}{K_z}.
-$$
+```
 
 From here onward, $b$ denotes the dimensionless longitudinal field $h_z / K_z$.
 Since the global dimer parity $\prod_r \zeta_r$ equals $+1$ on $\Pi$, conjugating
@@ -136,15 +136,15 @@ The core of [`signed_flux_cost`](../Solution.lean#L137) is a lower bound valid
 for any pair of unitary matrices $X, Y$ of the same finite dimension. Averaging
 two independent phases $z, w$ over the unit circle, set
 
-$$
+```math
 M = I + z x X + w y Y, \qquad
 \mathcal E(X, Y; x, y) = \mathbb E_{z, w}\bigl[\mathrm{Tr}\,|M|\bigr], \qquad
 D = \mathcal E(I, I; x, y) - \mathcal E(X, Y; x, y),
-$$
+```
 
 using the unnormalized trace. By phase invariance and symmetry between $X$ and
 $Y$, we may assume $0 \le x \le y$. For $p = t^2 > 0$, let $D_p$ denote the
-analogous difference obtained by replacing $\mathrm{Tr}\,|M|$ with
+analogous difference obtained by replacing $\operatorname{Tr}\lvert M \rvert$ with
 $\log\det(p I + M^\dagger M)$.
 
 ### Integrating out the first phase with a strict loss
@@ -154,20 +154,20 @@ that eigenbasis. Setting $a_i = 1 + w y \lambda_i$, $d_i = |a_i|^2$, and
 $s = x^2$, the condition $x + y < 1$ ensures $d_i > s$. Define the diagonal
 entries
 
-$$
+```math
 R_i = \sqrt{(d_i + p - s)^2 + 4ps}, \qquad
 H_i^\pm = \frac{d_i + p + s \pm R_i}{2}, \qquad
 h_i = \frac{1}{R_i}, \qquad
 r_i = \frac{x\sqrt{d_i}}{H_i^+}.
-$$
+```
 
 Put $B = \mathrm{diag}(\sqrt{H_i^+})$ and $U = \mathrm{diag}(\bar a_i / |a_i|) X$,
 viewing $r, h, H^-$ as diagonal matrices. Writing $T = B(I + z r U)$, the
 matrix pencil factors as
 
-$$
+```math
 p I + M^\dagger M = T^\dagger T + H^- - U^\dagger H^- U.
-$$
+```
 
 Because $\lVert r U \rVert < 1$, the $z$-average of $\log\det(T^\dagger T) = 2\log|\det T|$
 equals $2\log\det B$. Applying the supporting-hyperplane inequality for $\log\det$
@@ -186,9 +186,9 @@ applies directly. Retaining the squared-norm deficit in
 $r_i^2 \le \ell \le 1$, the phase-averaged logarithmic loss relative to $X = I$
 is bounded below by
 
-$$
+```math
 \frac{p s}{2}\,\frac{1 - \ell}{1 + \ell} \sum_{i, j} |X_{ij}|^2 (h_i - h_j)^2.
-$$
+```
 
 The commuting case is independently verified to achieve
 [exact equality](../Kitaev/FluxCost.lean#L1119) $D = 0$.
@@ -202,27 +202,28 @@ Writing $B_2 = \lVert X Y - Y X \rVert_{\mathrm{HS}}^2$, the doubly averaged
 bounds for the [strong-anisotropy regime](../Kitaev/FluxCost.lean#L509) and the
 [high-frequency general regime](../Kitaev/FluxCost.lean#L517) are
 
-$$
+```math
 D_p \ge x^2 y^2 B_2
 \begin{cases}
   \displaystyle \frac{9}{20}\,\frac{p}{(13/9 + p)^4} & (x + y \le 2/3), \\[6pt]
   \displaystyle \frac{3}{10}\,\frac{p}{(2 + p)^4} & (x + y < 1,\ p \ge 1).
 \end{cases}
-$$
+```
 
-Across the entire anisotropic region, [$D_p \ge 0$](../Kitaev/FluxCost.lean#L502)
-holds for every $p > 0$. From $\int_0^\infty \log(1 + \lambda/t^2)\,dt = \pi\sqrt\lambda$,
+Across the entire anisotropic region,
+[nonnegativity](../Kitaev/FluxCost.lean#L502) $D_p \ge 0$ holds for every
+$p > 0$. From $\int_0^\infty \log(1 + \lambda/t^2)\thinspace dt = \pi\sqrt\lambda$,
 we obtain the [frequency integral identity](../Kitaev/FluxCost.lean#L876)
-$\pi D = \int_0^\infty D_{t^2}\,dt$. Evaluating the
+$\pi D = \int_0^\infty D_{t^2}\thinspace dt$. Evaluating the
 [rational integral](../Kitaev/FluxCost.lean#L662)
-$\int_0^\infty t^2 (t^2 + a^2)^{-4}\,dt = \pi / (32 a^5)$ in the strongly
+$\int_0^\infty t^2 (t^2 + a^2)^{-4}\thinspace dt = \pi / (32 a^5)$ in the strongly
 anisotropic region and keeping the interval $1 < t \le 2$ in the general region
 yields
 
-$$
+```math
 D \ge \frac{7}{1280}\, x^2 y^2 B_2 \quad (x + y \le 2/3), \qquad
 D \ge \frac{1}{20000}\, x^2 y^2 B_2 \quad (x + y < 1).
-$$
+```
 
 For signed lattice shifts, a negative plaquette creates a matrix entry
 difference of $\pm 2$ between the two length-2 paths, so
@@ -238,13 +239,13 @@ spectral projectors $P_g$ indexed by loop-sign assignments $g$ (with $P_g = 0$
 for unrealized assignments). Denoting by $S_{ij}$ the physical spin path
 operator connecting cell $i$ to cell $j$, the map
 
-$$
-\mathcal R(M)_{ij} = \left(\sum_g M(g)_{ij}\, P_g\right) S_{ij}
-$$
+```math
+\mathcal R_{ij}(M) = \left(\sum_g M_{ij}(g)\, P_g\right) S_{ij}
+```
 
-defines a [$*$-algebra representation](../Kitaev/SpinLift.lean#L687). For
+defines a $*$-algebra [representation](../Kitaev/SpinLift.lean#L687). For
 $M(g) = I + x X(g) + y Y(g)$, the operator
-$-\sum_{ij} \mathcal R(M)_{ij}\,\zeta_j$ coincides with the unperturbed Kitaev
+$-\sum_{ij} \mathcal R_{ij}(M)\thinspace \zeta_j$ coincides with the unperturbed Kitaev
 Hamiltonian on the full spin space. Take the polar decomposition $M = U G$ with
 $G = \sqrt{M^\dagger M}$, which satisfies $1 - \rho \le G \le 2$. Since
 $I - \beta U$ is a uniform contraction for $\beta = (1 - \rho)/2$, the
@@ -255,16 +256,16 @@ By [quadratic conjugation](../Kitaev/SpinLift.lean#L945) and the
 [polar rotation identity](../Kitaev/FreeSpectrum.lean#L426), with
 $q_i = (1 - \zeta_i)/2$, the unperturbed Hamiltonian is unitarily equivalent to
 
-$$
-2 \sum_{ij} q_i \mathcal R(G)_{ij} q_j - \sum_g \mathrm{Tr}\bigl(G(g)\bigr)\, P_g.
-$$
+```math
+2 \sum_{ij} q_i \mathcal R_{ij}(G) q_j - \sum_g \mathrm{Tr}\bigl(G(g)\bigr)\, P_g.
+```
 
 The first term is a [positive quadratic form](../Kitaev/SpinLift.lean#L1001)
 bounded below by $2(1 - \rho) Q$. Replacing the trace in the second term by its
 two-phase average and re-centering by the flat-sector constant
 $-\mathcal E(I, I; x, y) I$ produces a nonnegative flux potential
 $\Phi_{\mathrm{flux}} \ge \tau F$ together with the scalar energy shift
-$-\mathcal E(I, I; x, y) I$. Both $2\sum_{ij} q_i \mathcal R(G)_{ij} q_j$ and
+$-\mathcal E(I, I; x, y) I$. Both $2\sum_{ij} q_i \mathcal R_{ij}(G) q_j$ and
 $\Phi_{\mathrm{flux}}$ vanish on the four-dimensional reference code $P_0$.
 
 ### Controlling the finite-period winding error
@@ -279,9 +280,9 @@ phases drop out of the trace of the polynomial approximation. Substituting
 $n = \lfloor L/4 \rfloor$ into [`twist_error`](../Kitaev/FreeSpectrum.lean#L949)
 bounds the remaining operator norm for all $L \ge 6$ by
 
-$$
+```math
 4 L^2 e^{-\alpha_0 L}, \qquad \alpha_0 = -\tfrac{1}{4}\log q_\rho > 0.
-$$
+```
 
 Combining a variational bound on the four-dimensional kernel with Weyl-type
 norm perturbation inequalities yields
@@ -289,9 +290,9 @@ norm perturbation inequalities yields
 $8 K_z L^2 e^{-\alpha_0 L}$ and gap above four states at least
 $K_z g_0 - 8 K_z L^2 e^{-\alpha_0 L}$, where
 
-$$
+```math
 g_0 = \min\{2(1 - \rho),\, 2\tau\}.
-$$
+```
 
 ## 4. Uniform local decompositions without fixing $x/y$
 
@@ -312,9 +313,9 @@ divided by $v$, the estimate would blow up as $xy \to 0$. Instead, for
 $f(x, y) = G(x, y)$, let $\Delta_d f(p) = f(p + d) - f(p)$ and estimate the
 fourth-order mixed difference
 
-$$
+```math
 \mathcal D f = \Delta_{(0, -y)} \Delta_{(0, y)} \Delta_{(-x, 0)} \Delta_{(x, 0)} f(0).
-$$
+```
 
 Every intermediate corner lies inside $|x| + |y| \le \rho$, and finite
 differences of matrix products expand via shifted factors and telescoping sums;
@@ -345,9 +346,9 @@ $G_i = (1 - \zeta_i (2 P_i^{\mathrm{empty}} - I))/2$ detects mismatch between
 the dimer sign and register occupancy. The particle number assigned to patch
 center $b$ is
 
-$$
+```math
 N_b = G_b + \sum_p c_{b - o(p), p}^\dagger c_{b - o(p), p}.
-$$
+```
 
 Given a normalized real profile $\chi$, set $c_i^\chi = \sum_p \chi_p c_{ip}$.
 Applying the [local on-site gate](../Kitaev/Registers.lean#L1025) that swaps the
@@ -355,20 +356,20 @@ empty state with $\chi$ whenever $\zeta_i = -1$ across all cells defines an
 isometric embedding $V$ of the physical spin space (paired with empty registers)
 into the enlarged Hilbert space.
 
-Writing $B(d, G) = \sum_{ij} d_i^\dagger \mathcal R(G)_{ij} d_j$, let $T(G)$ be
+Writing $B(d, G) = \sum_{ij} d_i^\dagger \mathcal R_{ij}(G) d_j$, let $T(G)$ be
 the sum of $B(c^\chi, G)$ and the positive forms built from the orthogonal
 combinations $c_{ip} - \chi_p c_i^\chi$ grouped by target center $i + o(p) = b$.
 Each summand is positive semidefinite, and $T(I)$ equals the total register
 occupancy. Consequently,
 
-$$
+```math
 R = 2\left(\sum_i G_i + T(G)\right) + \Phi_{\mathrm{flux}}
-$$
+```
 
 satisfies two key properties:
 
 * [`ideal_V`](../Kitaev/Patches.lean#L50) shows that
-  $R V = V\bigl(2 \sum_{ij} q_i \mathcal R(G)_{ij} q_j + \Phi_{\mathrm{flux}}\bigr)$,
+  $R V = V\bigl(2 \sum_{ij} q_i \mathcal R_{ij}(G) q_j + \Phi_{\mathrm{flux}}\bigr)$,
   so the physical spin sector is an exact reducing summand of $R$ agreeing with
   the rotated bulk Hamiltonian up to the flat-sector scalar shift;
 * [`ideal_gap`](../Kitaev/Patches.lean#L130) shows that
@@ -410,16 +411,17 @@ sides may be retained; at the flux scale, vacuum scalars are also separated out.
 budgets to retained interactions and conjugation generators.
 
 For a nontrivial transition $X P \ne 0$, set $m = \sum_b \max(p_b, 0)$ and
-$\ell = M m + \#\{\text{flipped faces}\}$, taking $M = 1$ (without counting
+$\ell = M m + N_{\mathrm{flip}}$ (where $N_{\mathrm{flip}}$ is the number of
+flipped faces), taking $M = 1$ (without counting
 faces) at the first stage and $M = 1/v$ at the second stage. Letting $H_b$
 denote the local kinetic Hamiltonian on active centers and $\psi$ the diagonal
 flux excitation energy of the transition, choosing $\gamma > 0$ sufficiently
 small yields
 
-$$
+```math
 D = \sum_{b\ \mathrm{active}} (H_b - 2\gamma M N_b) + (2\gamma M m + \psi) I
   \ge \gamma \ell\, I
-$$
+```
 
 across the entire enlarged Hilbert space via
 [`Patches.adjusted_lower`](../Kitaev/LocalInverse.lean#L1078). Multiplying the
@@ -456,11 +458,11 @@ Combining [`control_exists`](../Kitaev/SpinBounds.lean#L1084) with
 perturbation $W$ and the remaining exchange plus longitudinal-field perturbation
 $Z$, uniformly along the scaled segment $s \in [0, 1]$, by
 
-$$
+```math
 \mathrm{cost}(W) \le C_0 u, \qquad
 \mathrm{cost}(Z) \le C_0 (|j| + |b|), \qquad
 C_0 = 36 U^2, \quad U \ge 1,
-$$
+```
 
 where $U$ depends only on $\rho$.
 
@@ -486,9 +488,9 @@ where $U$ depends only on $\rho$.
 Using $v \le 1/8$, [`choose_field`](../Kitaev/Bridge.lean#L431) sets the
 coupling-independent threshold
 
-$$
+```math
 \varepsilon_\rho = \min\left\{\frac{a}{C_0},\ \frac{a}{C_0^2},\ \frac{a^2}{C_0^2}\right\} > 0,
-$$
+```
 
 which suffices for all three conditions without assuming conservation or
 commutativity of the perturbations.
@@ -512,8 +514,8 @@ weighted norm. Theorem [`Done.release`](../Kitaev/Elimination.lean#L761) splits
 the conjugated Hamiltonian into a scalar, a vacuum-annihilating term $V$, and
 a wrapping-scale norm remainder, where the weighted total defect counter
 $\mathrm{total} = \sum_b \bigl(M N_b + \frac{I - \widetilde W_b}{2}\bigr)$
-satisfies both $R \ge \gamma v\,\mathrm{total}$ and
-$-V \le 2 Z_D \eta\,\mathrm{total}$. Choosing $2 Z_D \eta \le \gamma/100$,
+satisfies both $R \ge \gamma v \thinspace \mathrm{total}$ and
+$-V \le 2 Z_D \eta \thinspace \mathrm{total}$. Choosing $2 Z_D \eta \le \gamma/100$,
 [`Anchor.retain`](../Kitaev/Bridge.lean#L41) proves that $R + v V$ retains a
 spectral gap of at least $99 g_0 / 100$ above the vacuum, and
 [`Background.solve`](../Kitaev/Bridge.lean#L121) bounds the operator-norm
@@ -529,7 +531,7 @@ the physical Hamiltonian $B_s = H(K, s J, s \mathbf h)$ on the same subspace,
 with distance at most $e_L = C_{\mathrm{tot}} K_z L^2 e^{-\alpha L}$ from its
 normal form. Set $m = K_z \cdot (99 g_0 / 100)$.
 
-At $s = 0$ (the unperturbed model), taking $L \ge \max\{6, k\}$ large enough that
+At $s = 0$ (the unperturbed model), taking $L \ge \max\lbrace 6, k \rbrace$ large enough that
 both the Stage 2 domination condition $C' L^2 e^{-\alpha L} \le \gamma v$ and
 $2 e_L < m$ hold ensures $E_4(B_0) < E_5(X_0)$ and $E_5(X_s) - E_4(X_s) \ge m - 2 e_L > 0$
 for all $s \in [0, 1]$. While this gap remains positive, the fourth eigenvalue
@@ -540,9 +542,9 @@ theorem to prevent switching branches across the gap of width $m - 2 e_L$.
 Consequently, [`Extension.conclusion`](../Kitaev/Sector.lean#L405) gives at the
 physical endpoint
 
-$$
+```math
 E_4 - E_1 \le 2 e_L, \qquad E_5 - E_4 \ge m - 2 e_L,
-$$
+```
 
 and bounds the operator norm of the component of the embedded physical band
 outside the conjugated reference code by $\sqrt{2 e_L / m}$.
@@ -564,9 +566,9 @@ In [`quantitative_stability`](../Solution.lean#L184),
 once per $\rho \in (0, 1)$. Simplifying $m = K_z \cdot (99/100) g_0$ via
 [`margin_eq`](../Kitaev/Stability.lean#L611) gives
 
-$$
+```math
 m = \frac{99}{50}\, K_z \min\{1 - \rho,\, \tau(x, y)\},
-$$
+```
 
 where $\tau$ is the [flux tension](../Kitaev/SpinLift.lean#L1180) evaluated at
 the actual coupling ratios $(x, y)$ (using $7v/40$ whenever $|x| + |y| \le 2/3$,
@@ -580,12 +582,12 @@ For fixed couplings and any $0 < g < m$, combining
 above which every even torus satisfies $E_5 - E_4 \ge g$ along with the local
 bounds at rate $c_\rho$. Applying [`even_liminf`](../Kitaev/Stability.lean#L638)
 to the `EReal`-valued sequence $d_n = E_5(H_{2(n+1)}) - E_4(H_{2(n+1)})$: for
-any extended real $b < m$, pick a real number $g$ with $\max\{0, b\} < g < m$;
+any extended real $b < m$, pick a real number $g$ with $\max\lbrace 0, b \rbrace < g < m$;
 then $n \ge N(g)$ implies $2(n + 1) \ge N(g)$ and hence $b < g \le d_n$, proving
 
-$$
+```math
 \liminf_{n \to \infty} d_n \ge m
-$$
+```
 
 without assuming convergence of $d_n$ or an upper bound on $N(g)$ as $g \uparrow m$.
 
@@ -597,11 +599,11 @@ without assuming convergence of $d_n$ or an upper bound on $N(g)$ as $g \uparrow
   $g / K_z = 173 v / 500 = 692 v / 2000$, leaving strict slack $K_z v / 2000$.
 * For arbitrary $0 < \rho < 1$, [`rounded_general`](../Kitaev/Stability.lean#L625)
   uses $\tau \ge v/625$ together with $99/50 > 1$ and $99 \cdot 320 > 50 \cdot 625$
-  to verify $g = K_z \min\{1 - \rho, v / 320\} < m$, yielding
+  to verify $g = K_z \min\lbrace 1 - \rho, v / 320 \rbrace < m$, yielding
   [`theorem_E_strong`](../Solution.lean#L234).
 * [`theorem_A`](../Solution.lean#L246) and [`theorem_E`](../Solution.lean#L258)
   similarly pass the explicit targets $K_z v / 3$ and
-  $K_z \min\{(1 - \rho)/2, v / 1{,}200{,}000\}$ via
+  $K_z \min\lbrace (1 - \rho)/2, v / 1{,}200{,}000 \rbrace$ via
   [`Bridge.strong`](../Kitaev/Bridge.lean#L395),
   [`Bridge.general`](../Kitaev/Bridge.lean#L404), and
   [`Patch.stability`](../Kitaev/Stability.lean#L283).
@@ -611,10 +613,10 @@ without assuming convergence of $d_n$ or an upper bound on $N(g)$ as $g \uparrow
 For $t \in [0, 1]$, set $s = \min(1, 2t)$ and $a = \max(0, 2t - 1)$, and define
 the finite-range interpolation
 
-$$
+```math
 H_t = H\bigl((s K_x, s K_y, K_z),\, a J,\, a \mathbf h\bigr)
   + (1 - s) K_z v F.
-$$
+```
 
 On the first half ($t \in [0, 1/2]$, where $a = 0$), the polar rotation commutes
 with the flux operator $F$. Using $1 - s^4 \le 4(1 - s)$ and $4\tau \le v$,
@@ -630,23 +632,23 @@ $H_0 = K_z(2Q + v F - L^2 I)$ continuously to $H_1 = H$.
 Across the entire interval $t \in [0, 1]$,
 [`path_windows`](../Kitaev/Stability.lean#L535) bounds both the band splitting
 and the gap error by $2 e_L = 2 K_z (5 + 2 C') L^2 e^{-\alpha L}$. Putting
-$c_\rho = \alpha / 8$ and $d = \min\{K_z, m - g\} > 0$,
+$c_\rho = \alpha / 8$ and $d = \min\lbrace K_z, m - g \rbrace > 0$,
 [`eventually_small`](../Kitaev/PhysicalBand.lean#L706) uses
 $\alpha - 2 c_\rho > 0$ to guarantee for all sufficiently large $L$ that
 
-$$
+```math
 2 e_L \le d e^{-2 c_\rho L} \le \min\{K_z e^{-c_\rho L},\, m - g\}.
-$$
+```
 
 In particular, $2 e_L < m$ preserves the strict gap needed for eigenvalue
 transfer, and writing $r_L = K_z e^{-c_\rho L}$ absorbs the polynomial factor
 $L^2$ into the exponential slack while preserving the same decay rate $c_\rho$
 as the local estimates:
 
-$$
+```math
 E_4(H_t) - E_1(H_t) \le r_L, \qquad
 E_5(H_t) - E_4(H_t) \ge \max\{g,\, m - r_L\} \qquad (t \in [0, 1]).
-$$
+```
 
 Theorem [`topological_path`](../Solution.lean#L270) follows immediately as a
 specialization using the rational target gaps and $r_L \le L^2 r_L$.
