@@ -8,8 +8,10 @@ honeycomb model on even $L \times L$ periodic tori under simultaneous isotropic
 Heisenberg exchange $J$ and a uniform magnetic field $\mathbf h$ of arbitrary
 direction. Both perturbations break conservation of every individual hexagonal
 plaquette operator, mixing flux sectors and invalidating free-Majorana
-static-gauge reductions, while the microscopic Hamiltonian is neither
-commuting-projector nor frustration-free and its dimer and flux scales separate
+static-gauge reductions, while in its microscopic bond decomposition the
+unperturbed Kitaev Hamiltonian (and the combined Kitaev–Heisenberg bond terms
+whenever $|J| < \min\lbrace |K_x|, |K_y|, K_z \rbrace / 2$) is neither
+commuting-projector nor frustration-free, and its dimer and flux scales separate
 as $K_x K_y \to 0$. Acting directly on the full $2^{2L^2}$-dimensional spin
 Hilbert space, the proofs establish a volume-independent asymptotic gap lower
 limit above the lowest four states (with transverse magnetic fields entering

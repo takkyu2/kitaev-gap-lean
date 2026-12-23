@@ -109,7 +109,7 @@ and full checking by both `con-ron` and Lean's default kernel.
 | `LICENSE` SHA-256 | `cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30` (verbatim Apache-2.0) |
 | `con-ron` binary SHA-256 | `7465bff67f9fdb1313bae4ad3cd32a876b8271bd09143e28c78ed452649fa6b3` |
 | `Lean SHA256` (26 Lean files) | `d8adb8f6db8b7a699215a2b62758266102c3f03ae7ff166b199e77da6778fbda` |
-| `Inputs SHA256` (37 verification inputs) | `c17733a566c5eb612f164bf78de265c59d308f0bac274fbcb6811ac14d8d9b1e` |
+| `Inputs SHA256` (37 verification inputs) | `f887a1e799044b1bc099b46b4fc6290c18da7fc91d0a89e27996a4bbbed9ef94` |
 | Lean source inventory | 26 files, every file starting with `module`, longest file 1,686 physical lines |
 | `Challenge.lean` | 299 physical lines, 16,636 bytes; sole import `public import Mathlib` |
 
