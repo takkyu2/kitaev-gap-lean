@@ -1,4 +1,4 @@
-# Proof Guide: Stability of the Four-State Band on the Anisotropic Kitaev Honeycomb Torus
+# Proof Guide: Stability of the Gapped $\mathbb Z_2$ Spin-Liquid Phase in the Anisotropic Kitaev Honeycomb Model
 
 [Overview](../README.md) · [Independent specification](../Challenge.lean) ·
 [Proofs](../Solution.lean) · [Verification](Verification.md)

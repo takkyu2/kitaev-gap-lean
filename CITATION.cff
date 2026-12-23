@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this Lean 4 formalization, please cite it using these metadata."
-title: "Stability of the Four-State Band in the Anisotropic Kitaev Honeycomb Model with Heisenberg Exchange and a Uniform Magnetic Field (Lean 4 Formalization)"
+title: "Stability of the Gapped Z2 Spin-Liquid Phase in the Anisotropic Kitaev Honeycomb Model under Heisenberg Exchange and Uniform Magnetic Fields (Lean 4 Formalization)"
 type: software
 authors:
   - family-names: Misaki
@@ -14,6 +14,7 @@ keywords:
   - Mathlib
   - formal verification
   - Kitaev honeycomb model
+  - Z2 spin liquid
   - spectral gap
   - quantum spin systems
   - topological order

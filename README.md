@@ -1,19 +1,26 @@
-# Stability of the Four-State Band in the Anisotropic Kitaev Honeycomb Model with Heisenberg Exchange and a Uniform Magnetic Field
+# Stability of the Gapped $\mathbb Z_2$ Spin-Liquid Phase in the Anisotropic Kitaev Honeycomb Model under Heisenberg Exchange and Uniform Magnetic Fields
 
 This standalone Lean 4.36.0 / Mathlib v4.36.0 formalization proves fourteen
-closed theorems establishing a volume-independent spectral gap above the lowest
-four states of the microscopic spin-1/2 anisotropic Kitaev honeycomb model on
-even $L \times L$ periodic tori under simultaneous isotropic Heisenberg exchange
-and an arbitrary uniform magnetic field. Both perturbations break conservation
-of every individual hexagonal plaquette operator. Acting directly on the full
-$2^{2L^2}$-dimensional spin Hilbert space, the proofs establish an asymptotic
-lower limit for the physical gap, exponential decay of the four-state splitting,
-local indistinguishability, exponential decay of connected spin correlations for
-every density matrix in the four-state band, and a continuous finite-range
-gapped path to a commuting reference model carrying two pairs of logical Pauli
-string operators. All fourteen theorems depend solely on Lean's three standard
-axioms (`propext`, `Classical.choice`, and `Quot.sound`) and are independently
-verified by both Lean's default kernel and `con-ron`.
+closed theorems establishing quantitative stability of the gapped $\mathbb Z_2$
+spin-liquid phase across the open $z$-dominant anisotropic regime
+$|K_x| + |K_y| < K_z$ ($K_x K_y \ne 0$) of the microscopic spin-1/2 Kitaev
+honeycomb model on even $L \times L$ periodic tori under simultaneous isotropic
+Heisenberg exchange $J$ and a uniform magnetic field $\mathbf h$ of arbitrary
+direction. Both perturbations break conservation of every individual hexagonal
+plaquette operator, mixing flux sectors and invalidating free-Majorana
+static-gauge reductions, while the microscopic Hamiltonian is neither
+commuting-projector nor frustration-free and its dimer and flux scales separate
+as $K_x K_y \to 0$. Acting directly on the full $2^{2L^2}$-dimensional spin
+Hilbert space, the proofs establish a volume-independent asymptotic gap lower
+limit above the lowest four states (with transverse magnetic fields entering
+only quadratically via an exact dimer-parity selection rule), exponential decay
+of the four-state splitting, local indistinguishability, exponential decay of
+connected spin correlations for every density matrix in the four-state band, and
+a continuous finite-range gapped path to a commuting reference model carrying
+two pairs of logical Pauli string operators. All fourteen theorems depend solely
+on Lean's three standard axioms (`propext`, `Classical.choice`, and
+`Quot.sound`) and are independently verified by both Lean's default kernel and
+`con-ron`.
 
 [Independent specification](Challenge.lean) · [Proofs](Solution.lean) ·
 [Proof guide](docs/Proof.md) · [Verification](docs/Verification.md) ·
@@ -67,12 +74,15 @@ q = |j| + |b| + u^2.
 
 ## Main quantitative stability theorem and order of quantifiers
 
-Fix a subregion radius $0 < \rho < 1$. The main theorem
+Fix a subregion radius $0 < \rho < 1$ (reaching arbitrarily close to the gapless
+boundary $|x| + |y| = 1$). The main theorem
 [`quantitative_stability`](Challenge.lean#L249) establishes the existence of
 positive constants $\varepsilon_\rho > 0$ and $c_\rho > 0$, depending only on
-$\rho$, such that for all couplings satisfying $|x| + |y| \le \rho$ and
-$q \le \varepsilon_\rho v$, defining the plaquette flux tension $\tau(x, y)$
-and asymptotic gap margin $m$ by
+$\rho$ (independent of the coupling ratio $x/y$), such that for all couplings
+satisfying $|x| + |y| \le \rho$ and $q \le \varepsilon_\rho v$ (so transverse
+fields $h_x, h_y$ enter only quadratically, reaching
+$|h_x| + |h_y| = \sqrt{\varepsilon_\rho v} K_z$ when $J = h_z = 0$), defining
+the plaquette flux tension $\tau(x, y)$ and asymptotic gap margin $m$ by
 
 ```math
 \tau(x, y) =
