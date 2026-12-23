@@ -138,7 +138,8 @@ two independent phases $z, w$ over the unit circle, set
 
 $$
 M = I + z x X + w y Y, \qquad
-D = \mathbb E_{z, w}\bigl[\mathrm{Tr}\,|I + z x I + w y I| - \mathrm{Tr}\,|M|\bigr],
+\mathcal E(X, Y; x, y) = \mathbb E_{z, w}\bigl[\mathrm{Tr}\,|M|\bigr], \qquad
+D = \mathcal E(I, I; x, y) - \mathcal E(X, Y; x, y),
 $$
 
 using the unnormalized trace. By phase invariance and symmetry between $X$ and
@@ -168,8 +169,8 @@ $$
 p I + M^\dagger M = T^\dagger T + H^- - U^\dagger H^- U.
 $$
 
-Because $\lVert r U \rVert < 1$, the $z$-average of $\log|\det T|$ equals
-$\log|\det B|$. Applying the supporting-hyperplane inequality for $\log\det$
+Because $\lVert r U \rVert < 1$, the $z$-average of $\log\det(T^\dagger T) = 2\log|\det T|$
+equals $2\log\det B$. Applying the supporting-hyperplane inequality for $\log\det$
 leaves the linear term $\mathrm{Tr}\bigl(H^-(G - Z)\bigr)$, where
 $G = \mathbb E_z (T^\dagger T)^{-1}$ and $Z = U G U^\dagger$, satisfying the
 fixed-point relation $G = (I - r^2) h + r Z r$.
@@ -319,7 +320,8 @@ Every intermediate corner lies inside $|x| + |y| \le \rho$, and finite
 differences of matrix products expand via shifted factors and telescoping sums;
 relaxing the geometric decay rate slightly extracts a displacement factor from
 each difference. Theorem [`mixed_thin`](../Kitaev/FluxBounds.lean#L455)
-therefore gives a weighted cost proportional to $C_\rho x^2 y^2$.
+therefore gives a weighted cost proportional to $C_2 x^2 y^2$ for a
+$\rho$-dependent constant $C_2 > 0$.
 
 Up to the exponentially small winding error, summing the trace over the four
 sign choices equals four times the phase average, and whenever either $x = 0$ or
@@ -327,7 +329,8 @@ $y = 0$ the phase average is independent of the flux signs. Hence, after a
 scalar shift, $-\mathrm{Tr}(\mathcal D f)/4$ approximates $\Phi_{\mathrm{flux}}$.
 Truncating long supports in [`Placement.short`](../Kitaev/FluxBounds.lean#L896)
 bounds the local interaction divided by $v$ in terms of $\rho$ alone, leaving a
-physical-unit norm remainder of at most $C_\rho L^2 e^{-\alpha L}$. Requiring
+physical-unit norm remainder of at most $C' L^2 e^{-\alpha L}$ (with
+$C' = e^{2\mu} C_2 + 64$). Requiring
 this remainder to be small relative to $v$ is where the onset volume becomes
 coupling-dependent.
 
@@ -438,7 +441,9 @@ terms, $p = 2$ for generators and retained terms) and trading a slack $\xi$ in
 the exponent to absorb polynomials yields
 [`Background.linear`](../Kitaev/Elimination.lean#L116): any perturbation $X$ of
 local cost $u_0$ admits an anti-Hermitian generator $Y$ and retained residual
-$X - [H, Y]$ both bounded in cost by $B u_0 / \xi^3$.
+$X - [H_{\mathrm{base}} + A, Y]$ both bounded in cost by
+$B_{\mathrm{loss}} u_0 / \xi^3$, where $B_{\mathrm{loss}}$ depends on the
+interaction range $D$, the background budget bound $B$, and $\gamma$.
 
 ### Why the transverse magnetic field enters quadratically
 
@@ -491,7 +496,8 @@ commutativity of the perturbations.
 ### Convergence of the iteration and relative form bound
 
 At step $n$, [`Iteration.run`](../Kitaev/Iteration.lean#L403) sets $s = t 2^{-n}$
-and maintains exponent $\mu + 4s$, active residual cost $s^{10}$, and retained
+and, above the floor exponent $\mu_0 = \mu/4$, maintains exponent $\mu_0 + 4s$,
+active residual cost $s^{10}$, and retained
 cost $\eta - 2s$. Linear cancellation has cost $O(s^7)$, and the commutator
 series drives the next active residual below $(s/2)^{10}$. At each fixed finite
 volume, compactness of the unitary group and norm closure of the weighted
