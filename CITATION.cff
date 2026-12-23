@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this Lean 4 formalization, please cite it using these metadata."
-title: "Stability of the Four-State Band and Spectral Gap in the Anisotropic Kitaev Honeycomb Model with Heisenberg Exchange and a Uniform Magnetic Field (Lean 4 Formalization)"
+title: "Stability of the Four-State Band in the Anisotropic Kitaev Honeycomb Model with Heisenberg Exchange and a Uniform Magnetic Field (Lean 4 Formalization)"
 type: software
 authors:
   - family-names: Misaki

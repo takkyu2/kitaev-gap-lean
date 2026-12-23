@@ -102,11 +102,14 @@ faces while preserving all dimers, showing that the
 constructed along any chosen row and column, anticommuting within each pair and
 commuting across pairs. Choosing the row and column outside a cell ball of
 radius $k$ satisfying $2k + 3 \le L$ forces every operator supported in the ball
-to have [scalar compression on the code](../Kitaev/Reference.lean#L1454).
-Likewise, when two balls are separated so that no single check touches both,
-violations created in one ball cannot be cancelled in the other, yielding exact
-factorization for all mixed band states in
-[`code_clustering`](../Kitaev/PhysicalBand.lean#L174).
+to have [scalar compression on the code](../Kitaev/Reference.lean#L1454) (and in
+particular $P_0 \sigma_i^\alpha P_0 = 0$ for every one-site spin at any even
+$L \ge 2$). Likewise, when two balls of radii $k$ and $m$ satisfy
+$2k + 3 \le L$ and $k + m + 2 < d(i, j)$, no single dimer or plaquette check
+touches both, so violations created in one ball cannot be cancelled in the
+other, yielding exact factorization for all mixed band states in
+[`code_clustering`](../Kitaev/PhysicalBand.lean#L174) and exact vanishing of
+connected spin correlations whenever $d(i, j) > 2$.
 
 Let $\Pi$ denote the projector onto the aligned-dimer subspace ($\zeta_r = 1$
 for all $r$), which has rank $2^{L^2}$. Under compression by $\Pi$, the $XX + YY$
@@ -257,9 +260,11 @@ $$
 
 The first term is a [positive quadratic form](../Kitaev/SpinLift.lean#L1001)
 bounded below by $2(1 - \rho) Q$. Replacing the trace in the second term by its
-two-phase average and subtracting the flat-sector scalar produces a nonnegative
-flux potential $\Phi_{\mathrm{flux}} \ge \tau F$. Both pieces vanish on the
-four-dimensional reference code $P_0$.
+two-phase average and re-centering by the flat-sector constant
+$-\mathcal E(I, I; x, y) I$ produces a nonnegative flux potential
+$\Phi_{\mathrm{flux}} \ge \tau F$ together with the scalar energy shift
+$-\mathcal E(I, I; x, y) I$. Both $2\sum_{ij} q_i \mathcal R(G)_{ij} q_j$ and
+$\Phi_{\mathrm{flux}}$ vanish on the four-dimensional reference code $P_0$.
 
 ### Controlling the finite-period winding error
 
@@ -361,7 +366,8 @@ satisfies two key properties:
 
 * [`ideal_V`](../Kitaev/Patches.lean#L50) shows that
   $R V = V\bigl(2 \sum_{ij} q_i \mathcal R(G)_{ij} q_j + \Phi_{\mathrm{flux}}\bigr)$,
-  so the physical spin sector is an exact reducing summand of $R$;
+  so the physical spin sector is an exact reducing summand of $R$ agreeing with
+  the rotated bulk Hamiltonian up to the flat-sector scalar shift;
 * [`ideal_gap`](../Kitaev/Patches.lean#L130) shows that
   $R \ge g_0 (1 - \widetilde P_0)$, where $\widetilde P_0$ is the tensor product
   of $P_0$ with the all-empty register projector.
@@ -371,13 +377,15 @@ $\max(2k - d(0, i), 0)$ on a box of radius $2k$. In
 [`Profile`](../Kitaev/Patches.lean#L314), its maximum value is at most $2/k$ and
 its variation under a shift $a$ is at most $d(0, a)/k^2$. Grouping hopping terms
 by center differences and estimating columns via occupancy operators separates
-the short-range part into positive local patch Hamiltonians plus a small
-residual hopping. Because this splitting is an exact identity,
-[`base_bound`](../Kitaev/Patches.lean#L1517) cancels the kinetic difference
-identically, leaving only the exponentially small flux-truncation remainder from
-Section 4. Theorem [`plan_exists`](../Kitaev/Patches.lean#L1566) chooses the box
-radius $k$, decay exponents, and iteration slacks simultaneously for each fixed
-$\rho \in (0, 1)$.
+the extended kinetic operator into strictly local positive patch Hamiltonians
+$H_b$ plus a hopping remainder (allowing zero center displacement) whose sector
+coefficients scale as $O(1/k)$ and grow only linearly in the local occupation
+numbers, avoiding any register-dimension blowup. Because this splitting is an
+exact identity, [`base_bound`](../Kitaev/Patches.lean#L1517) cancels the kinetic
+difference identically, leaving only the exponentially small flux-truncation
+remainder from Section 4. Theorem [`plan_exists`](../Kitaev/Patches.lean#L1566)
+chooses the box radius $k$, decay exponents, and iteration slacks simultaneously
+for each fixed $\rho \in (0, 1)$.
 
 ## 6. Two-scale elimination of transitions out of the vacuum
 
@@ -452,17 +460,23 @@ $$
 where $U$ depends only on $\rho$.
 
 1. The [first conjugation stage](../Kitaev/Elimination.lean#L323) acts on $W$ at
-   the dimer energy scale. Its linear retained part annihilates the full
-   particle vacuum whenever the support is short. With $r = R_0 C_0 u$, the
-   nonlinear remainder has cost at most $2 r^2 B_0 + 2 r C_0 u$, and conjugating
-   the diagonal flux term $v \Phi$ produces a shift of cost at most $2 r v B$.
+   the dimer energy scale (with background kinetic cost $f = e B + 2 B$ and
+   linear rate constant $R_1$). Writing $r_1 = R_1 C_0 u$, its linear retained
+   part $A_{\mathrm{I}}$ has short atoms ($100 D n < L$) that annihilate the
+   extended aligned-dimer vacuum $\widetilde\Pi$ on both sides (while wrapping
+   atoms with $100 D n \ge L$ are controlled by their exponential weight), its
+   nonlinear remainder has cost at most $2 r_1^2 f + 2 r_1 C_0 u$, and
+   conjugating the diagonal flux term $v \Phi$ produces a shift of cost at most
+   $2 r_1 v B$.
 2. The [second conjugation stage](../Kitaev/Elimination.lean#L426) rescales
-   energies by $v$ and feeds the first-stage remainder, the shifted flux term,
-   and the conjugated $Z$ into the full iteration. Whenever $C_0 u \le a$,
+   energies by $M = 1/v$ and feeds the first-stage remainder, the shifted flux
+   term, and the conjugated $Z$ into the full iteration. Whenever $C_0 u \le a$,
    $(C_0 u)^2 \le a v$, and $C_0(|j| + |b|) \le a v$ for a sufficiently small
-   $\rho$-dependent constant $a > 0$, all iteration hypotheses hold; the linear
-   retained terms from the first stage annihilate the particle vacuum and are
-   therefore controlled at weight $M = 1/v$.
+   $\rho$-dependent constant $a > 0$, all iteration hypotheses hold; the short
+   atoms of $A_{\mathrm{I}}$ annihilate $\widetilde\Pi$ on both sides and
+   therefore embed directly as large Stage 2 terms at weight $M = 1/v$ without
+   blowup, while wrapping atoms remain automatically kept at exponentially small
+   norm.
 
 Using $v \le 1/8$, [`choose_field`](../Kitaev/Bridge.lean#L431) sets the
 coupling-independent threshold
@@ -489,10 +503,11 @@ Short-range retained terms annihilating the vacuum are dominated by nearby
 defect counters via the [local vacuum criterion](../Kitaev/LocalControl.lean#L717),
 while long supports with $100 D n \ge L$ are exponentially suppressed by the
 weighted norm. Theorem [`Done.release`](../Kitaev/Elimination.lean#L761) splits
-the conjugated Hamiltonian into a scalar, a vacuum-annihilating term $V$
-satisfying $-V \le 2 Z_D \eta\,\mathrm{total}$ (where $\mathrm{total}$ is the
-weighted total defect counter satisfying $R \ge \gamma v\,\mathrm{total}$), and
-a wrapping-scale norm remainder. Choosing $2 Z_D \eta \le \gamma/100$,
+the conjugated Hamiltonian into a scalar, a vacuum-annihilating term $V$, and
+a wrapping-scale norm remainder, where the weighted total defect counter
+$\mathrm{total} = \sum_b \bigl(M N_b + \frac{I - \widetilde W_b}{2}\bigr)$
+satisfies both $R \ge \gamma v\,\mathrm{total}$ and
+$-V \le 2 Z_D \eta\,\mathrm{total}$. Choosing $2 Z_D \eta \le \gamma/100$,
 [`Anchor.retain`](../Kitaev/Bridge.lean#L41) proves that $R + v V$ retains a
 spectral gap of at least $99 g_0 / 100$ above the vacuum, and
 [`Background.solve`](../Kitaev/Bridge.lean#L121) bounds the operator-norm
@@ -508,10 +523,12 @@ the physical Hamiltonian $B_s = H(K, s J, s \mathbf h)$ on the same subspace,
 with distance at most $e_L = C_{\mathrm{tot}} K_z L^2 e^{-\alpha L}$ from its
 normal form. Set $m = K_z \cdot (99 g_0 / 100)$.
 
-At $s = 0$ (the unperturbed model), sufficiently large $L$ ensures
-$E_4(B_0) < E_5(X_0)$. Whenever $E_5(X_s) - E_4(X_s) \ge m - 2 e_L > 0$, the
-fourth eigenvalue of the reducing summand $B_s$ must either coincide with
-$E_4(X_s)$ or be at least $E_5(X_s)$. By continuity of ordered eigenvalues,
+At $s = 0$ (the unperturbed model), taking $L \ge \max\{6, k\}$ large enough that
+both the Stage 2 domination condition $C' L^2 e^{-\alpha L} \le \gamma v$ and
+$2 e_L < m$ hold ensures $E_4(B_0) < E_5(X_0)$ and $E_5(X_s) - E_4(X_s) \ge m - 2 e_L > 0$
+for all $s \in [0, 1]$. While this gap remains positive, the fourth eigenvalue
+of the reducing summand $B_s$ must either coincide with $E_4(X_s)$ or be at
+least $E_5(X_s)$. By continuity of ordered eigenvalues,
 [`no_crossing`](../Kitaev/Sector.lean#L175) applies the intermediate value
 theorem to prevent switching branches across the gap of width $m - 2 e_L$.
 Consequently, [`Extension.conclusion`](../Kitaev/Sector.lean#L405) gives at the

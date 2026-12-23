@@ -12,7 +12,13 @@ repository on 2026-12-22 UTC (`21:26:51` to `21:43:22` UTC) on an arm64 macOS
 host. A single clean two-worker build and declaration audit
 ([`scripts/verify.sh`](../scripts/verify.sh)) was followed immediately by a
 dual-kernel export comparison ([`scripts/compare.sh`](../scripts/compare.sh)),
-with each Lean worker restricted to a single thread.
+with each Lean worker restricted to a single thread. Subsequent refinements were
+confined to synchronizing the title, abstract, and proof-guide exposition in
+[`formalization.yaml`](../formalization.yaml), [`CITATION.cff`](../CITATION.cff),
+[`README.md`](../README.md), and [`docs/Proof.md`](Proof.md) and refreshing
+[docs/verification/sources.sha256](verification/sources.sha256) and
+[docs/verification/registry.log](verification/registry.log), leaving all 26 Lean
+source files (`Lean SHA256`) byte-for-byte unchanged.
 
 ## Observed timings and resource usage
 
@@ -103,7 +109,7 @@ and full checking by both `con-ron` and Lean's default kernel.
 | `LICENSE` SHA-256 | `cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30` (verbatim Apache-2.0) |
 | `con-ron` binary SHA-256 | `7465bff67f9fdb1313bae4ad3cd32a876b8271bd09143e28c78ed452649fa6b3` |
 | `Lean SHA256` (26 Lean files) | `d8adb8f6db8b7a699215a2b62758266102c3f03ae7ff166b199e77da6778fbda` |
-| `Inputs SHA256` (37 verification inputs) | `1da65a649f4a077e9ea99cc3ba79a76ff85f288a54f64f8693e27368d107a436` |
+| `Inputs SHA256` (37 verification inputs) | `2ad7aa022c061783088231cb762537f0212fce6608431283c46228a400717105` |
 | Lean source inventory | 26 files, every file starting with `module`, longest file 1,686 physical lines |
 | `Challenge.lean` | 299 physical lines, 16,636 bytes; sole import `public import Mathlib` |
 
